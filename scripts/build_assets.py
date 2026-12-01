@@ -71,7 +71,7 @@ def text(x, y, s, size, fill, weight=400, family=SANS, tracking=0.0, anchor="sta
 
 def label(x, y, s, t, anchor="start"):
     """Small all-caps label, letter-spaced (+10%)."""
-    return text(x, y, s.upper(), 13, t["ink3"], 600, tracking=0.1, anchor=anchor)
+    return text(x, y, s.upper(), 11, t["ink3"], 600, tracking=0.1, anchor=anchor)
 
 
 def rule(y, t, weight=1, color=None):
@@ -83,37 +83,35 @@ def est_width(s, size):
 
 
 def header(t):
-    """Quiet masthead: name, one line of facts, the motto — no rules, no display type."""
-    h = 156
-    b = text(0, 44, NAME, 34, t["ink"], 600, tracking=-0.02)
-    b += text(0, 82, "  \u00b7  ".join(v for _, v in FACTS), 18, t["ink2"], 400)
-    b += text(0, 128, " ".join(MOTTO), 18, t["ink3"], 400, family=SERIF, style="italic")
+    """Quiet masthead: name, one line of facts, the motto."""
+    h = 116
+    b = text(0, 32, NAME, 26, t["ink"], 600, tracking=-0.015)
+    b += text(0, 62, "  \u00b7  ".join(v for _, v in FACTS), 15, t["ink2"], 400)
+    b += text(0, 94, " ".join(MOTTO), 15, t["ink3"], 400, family=SERIF, style="italic")
     alt = f'{NAME}. ' + ". ".join(f"{k} {v}" for k, v in FACTS) + ". " + " ".join(MOTTO)
     return svg(h, b, alt)
 
 
 def section(t):
-    h = 80
-    b = label(col(1), 60, SECTION, t)
+    h = 56
+    b = label(col(1), 40, SECTION, t)
     return svg(h, b, SECTION)
 
 
 def project(i, p, t, last=False):
-    h = 330
+    h = 212
     b = rule(0, t)
-    b += label(W, 46, p["kind"], t, anchor="end")
+    b += label(W, 34, p["kind"], t, anchor="end")
     x = col(2)
-    b += text(x, 106, p["title"], 48, t["ink"], 700, tracking=-0.035)
+    b += text(x, 70, p["title"], 30, t["ink"], 700, tracking=-0.025)
     if p.get("title_zh"):
-        b += text(x + est_width(p["title"], 48) * 0.93 + 14, 106, p["title_zh"], 26, t["ink3"], 500)
-    b += text(x, 152, p["desc"][0], 24, t["ink2"], 400, tracking=-0.012)
-    b += text(x, 184, p["desc"][1], 24, t["ink2"], 400, tracking=-0.012)
-    b += text(x, 220, p["zh"], 17, t["ink3"], 400)
-    # facts on the grid: cols 2-3, col 4, cols 5-6
+        b += text(x + est_width(p["title"], 30) * 0.93 + 10, 70, p["title_zh"], 17, t["ink3"], 500)
+    b += text(x, 102, " ".join(p["desc"]), 17, t["ink2"], 400, tracking=-0.005)
+    b += text(x, 128, p["zh"], 14, t["ink3"], 400)
     for (k, v), cx in zip(p["facts"], (col(2), col(4), col(5))):
-        b += label(cx, 270, k, t)
-        b += text(cx, 298, v, 17, t["ink"], 500)
-    b += text(col(1), 298, p["link"], 17, t["accent"], 600)
+        b += label(cx, 164, k, t)
+        b += text(cx, 184, v, 14, t["ink"], 500)
+    b += text(col(1), 184, p["link"], 14, t["accent"], 600)
     if last:
         b += rule(h - 1, t)
     alt = (f'{p["title"]} ({p["kind"]}): {" ".join(p["desc"])} {p["zh"]} '
